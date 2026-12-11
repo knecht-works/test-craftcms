@@ -15,13 +15,12 @@
     (function () {
       var stored = null
       var fromUrl = /[#&]theme=(dark|light)\b/.exec(window.location.hash)
-      try {
-        if (fromUrl) {
-          localStorage.setItem('theme', fromUrl[1])
-          history.replaceState(null, '', window.location.pathname + window.location.search)
-        }
-        stored = localStorage.getItem('theme')
-      } catch (e) {}
+      try { stored = localStorage.getItem('theme') } catch (e) {}
+      if (fromUrl) {
+        stored = fromUrl[1]
+        try { localStorage.setItem('theme', stored) } catch (e) {}
+        try { history.replaceState(null, '', window.location.pathname + window.location.search) } catch (e) {}
+      }
       var dark = stored ? stored === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches
       document.body.classList.toggle('kit-light', !dark)
     })()
